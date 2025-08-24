@@ -11,14 +11,14 @@ services:
     depends_on: [redis, rabbit, worker]
   worker:
     build: .
-    command: bash -lc "celery -A drf_solid_demo.celery worker -l info"
+    command: bash -lc "celery -A drf_solid.celery worker -l info"
     environment:
       - CELERY_BROKER_URL=amqp://guest:guest@rabbit:5672//
       - CELERY_RESULT_BACKEND=redis://redis:6379/1
     depends_on: [redis, rabbit]
   beat:
     build: .
-    command: bash -lc "celery -A drf_solid_demo.celery beat -l info"
+    command: bash -lc "celery -A drf_solid.celery beat -l info"
     environment:
       - CELERY_BROKER_URL=amqp://guest:guest@rabbit:5672//
       - CELERY_RESULT_BACKEND=redis://redis:6379/1
